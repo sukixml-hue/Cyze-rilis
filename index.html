@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cyze Camera – Segera Rilis</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📷%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg1:#efeaff;--bg2:#ffe9f1;--card:#f6f3ff;--ink:#4a3f7a;--sub:#7d73a8;--peach:#ffc9a8;--mint:#b6f0d4;--lilac:#cdb8ff;--sky:#bfe3ff;--pink:#ffc2dc;
+--out:8px 8px 18px rgba(124,104,200,.28),-6px -6px 14px rgba(255,255,255,.95);--in:inset -4px -4px 9px rgba(124,104,200,.16),inset 4px 4px 9px rgba(255,255,255,.95);--out-s:5px 5px 11px rgba(124,104,200,.26),-4px -4px 9px rgba(255,255,255,.95);--press:inset 4px 4px 9px rgba(124,104,200,.32),inset -3px -3px 7px rgba(255,255,255,.7);
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2a2645;--bg2:#3a2744;--card:#36315d;--ink:#f0ebff;--sub:#b5acdf;--peach:#e59b78;--mint:#6fcba2;--lilac:#9a82e6;--sky:#6fb4e8;--pink:#e684ad;
+--out:8px 8px 18px rgba(0,0,0,.45),-6px -6px 14px rgba(255,255,255,.07);--in:inset -4px -4px 9px rgba(0,0,0,.28),inset 4px 4px 9px rgba(255,255,255,.12);--out-s:5px 5px 11px rgba(0,0,0,.42),-4px -4px 9px rgba(255,255,255,.07);--press:inset 4px 4px 9px rgba(0,0,0,.45),inset -3px -3px 7px rgba(255,255,255,.1);color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--ink);font:700 13px/1.45 ui-rounded,"Nunito","Quicksand",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;z-index:-1;box-shadow:var(--out),var(--in);animation:fl 7s ease-in-out infinite}
+.b1{width:120px;height:120px;background:var(--pink);top:6%;left:-40px}.b2{width:90px;height:90px;background:var(--sky);top:38%;right:-30px;animation-delay:-2s}.b3{width:150px;height:150px;background:var(--mint);bottom:-50px;left:20%;animation-delay:-4s}
+@keyframes fl{50%{transform:translateY(-14px)}}
+.wrap{max-width:420px;margin:0 auto;padding:22px 16px 36px;display:grid;gap:16px}
+.clay{background:var(--card);border-radius:26px;box-shadow:var(--out),var(--in);padding:16px}
+.top{display:flex;justify-content:space-between}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border-radius:999px;padding:6px 12px;font-size:12px;box-shadow:var(--out-s),var(--in)}
+.hero{text-align:center;display:grid;gap:10px;justify-items:center;padding:22px 16px}
+.lens{width:66px;height:66px;border-radius:50%;background:var(--lilac);box-shadow:var(--out),var(--in);display:grid;place-items:center}
+.lens i{width:30px;height:30px;border-radius:50%;background:var(--card);box-shadow:inset 3px 3px 7px rgba(124,104,200,.35),inset -3px -3px 6px rgba(255,255,255,.7);position:relative}
+.lens i::after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--sky);top:6px;left:7px;box-shadow:0 0 0 3px rgba(255,255,255,.5)}
+h1{font-size:clamp(24px,7vw,31px);line-height:1.1}
+.sub{font-size:12.5px;color:var(--sub);max-width:300px}
+.rel{font-size:11.5px;background:var(--pink);color:#3d3366;padding:5px 12px;border-radius:999px;box-shadow:var(--out-s),var(--in)}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
+.cd div{background:var(--card);border-radius:18px;padding:9px 0 7px;box-shadow:var(--out-s),var(--in)}
+.cd b{display:block;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
+.cd small{font-size:10.5px;color:var(--sub)}
+.cd b.tk{animation:tk .35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes tk{from{transform:scale(1.25)}to{transform:none}}
+.msg{font-size:11.5px;color:var(--sub)}
+.btns{display:grid;gap:10px;width:100%}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:#3d3366;font:inherit;font-size:14px;border:0;border-radius:20px;padding:12px 18px;background:var(--mint);box-shadow:var(--out),var(--in);transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,opacity .3s}
+.btn.alt{background:var(--peach)}.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97);box-shadow:var(--press);transition-duration:.1s}
+.btn.off{opacity:.55;box-shadow:var(--press)}
+.btn svg{width:17px;height:17px;fill:none;stroke:#3d3366;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+h2{font-size:14px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.ic{width:20px;height:20px;border-radius:50%;background:var(--sky);color:#3d3366;display:grid;place-items:center;font-size:12px;box-shadow:var(--out-s),var(--in)}
+.info{display:grid;gap:8px}
+.info div{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:16px;box-shadow:var(--press);font-size:12px}
+.info span{color:var(--sub)}
+.sim p{font-size:11.5px;color:var(--sub);margin-bottom:12px}
+.phone{width:min(64vw,220px);aspect-ratio:9/16;border-radius:30px;padding:8px;background:var(--card);box-shadow:var(--out),var(--in);margin:0 auto 14px}
+.vf{position:relative;height:100%;border-radius:23px;overflow:hidden;background:#222;--rot:-8deg;--sc:1.2;--br:.55;--bl:1.8px}
+.shk{position:absolute;inset:0;animation:shake .4s linear infinite}
+.vf.stab .shk{animation:none}
+@keyframes shake{0%,100%{transform:translate(0,0)}25%{transform:translate(4px,-3px)}50%{transform:translate(-3px,3px)}75%{transform:translate(3px,4px)}}
+.scene{position:absolute;inset:-8%;transform:rotate(var(--rot)) scale(var(--sc));filter:brightness(var(--br)) blur(var(--bl));transition:transform .6s cubic-bezier(.34,1.3,.64,1),filter .6s}
+.vf.hor{--rot:0deg;--sc:1.06}.vf.ai{--bl:0px}.vf.nt{--br:1.05}
+.sky{position:absolute;inset:0;background:linear-gradient(#8ec5ff,#ffe6cf 65%)}
+.sun{position:absolute;width:26%;aspect-ratio:1;border-radius:50%;background:#ffd36b;top:12%;right:14%}
+.hill{position:absolute;border-radius:50% 50% 0 0;bottom:-10%}.h1{left:-20%;width:90%;height:48%;background:#7fd6a8}.h2{right:-25%;width:95%;height:40%;background:#5fbf93}
+.tree{position:absolute;bottom:30%;width:12%;height:22%;background:#3fa57a;border-radius:50% 50% 8% 8%}.t1{left:8%}.t2{right:10%;bottom:26%}
+.subj{position:absolute;left:50%;bottom:22%;transform:translateX(-50%);width:22%}
+.subj i{display:block}.subj .hd{width:60%;aspect-ratio:1;margin:0 auto;border-radius:50%;background:#ffb88a}.subj .bd{width:100%;height:0;padding-bottom:90%;margin-top:4%;border-radius:40% 40% 20% 20%;background:#ff8fb1}
+.cine{position:absolute;inset:0;opacity:0;transition:opacity .5s;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);-webkit-mask-image:radial-gradient(circle at 50% 62%,transparent 18%,#000 46%);mask-image:radial-gradient(circle at 50% 62%,transparent 18%,#000 46%)}
+.vf.cin .cine{opacity:1}
+.wmk{position:absolute;left:8px;bottom:36px;padding:5px 10px;border-radius:14px;font-size:8.5px;line-height:1.25;color:#fff;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transform:translateY(6px);transition:.4s;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.wmk small{display:block;font-size:7px;opacity:.9;font-weight:600}
+.vf.wm .wmk{opacity:1;transform:none}
+.tags{position:absolute;top:8px;left:8px;display:flex;flex-direction:column;gap:4px}
+.tags span{font-size:8.5px;padding:2px 7px;border-radius:99px;background:rgba(0,0,0,.4);color:#fff;animation:pop .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.shut{position:absolute;left:50%;bottom:8px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.4)}
+.tg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tg button{font:inherit;font-size:11.5px;color:#3d3366;border:0;border-radius:99px;padding:7px 12px;background:var(--card);color:var(--ink);box-shadow:var(--out-s),var(--in);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.tg button[aria-pressed=true]{background:var(--lilac);color:#2f2658;box-shadow:var(--press)}
+.tg button:active{transform:scale(.94)}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feat div{padding:11px;border-radius:18px;box-shadow:var(--out-s),var(--in);font-size:11.5px;color:#3d3366}
+.feat div:nth-child(6n+1){background:var(--peach)}.feat div:nth-child(6n+2){background:var(--mint)}.feat div:nth-child(6n+3){background:var(--lilac)}.feat div:nth-child(6n+4){background:var(--sky)}.feat div:nth-child(6n+5){background:var(--pink)}.feat div:nth-child(6n){background:var(--peach)}
+.feat b{display:block;font-size:12.5px;margin-bottom:2px}
+ol{list-style:none;counter-reset:s;display:grid;gap:10px;padding:0}
+ol li{counter-increment:s;display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--sub)}
+ol li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#3d3366;background:var(--lilac);box-shadow:var(--out-s),var(--in)}
+ol b{color:var(--ink)}
+details{border-radius:18px;padding:10px 14px;box-shadow:var(--press);margin-bottom:10px}
+summary{cursor:pointer;font-size:12.5px}details p{margin-top:6px;font-size:12px;color:var(--sub);font-weight:600}
+footer{text-align:center;font-size:11px;color:var(--sub)}
+.js .rv{opacity:0;transform:translateY(22px) scale(.93);transition:opacity .5s ease,transform .75s cubic-bezier(.34,1.56,.64,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.blob,.shk{animation:none}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<main class="wrap">
+  <div class="top"><span class="pill">📷 Cyze Camera</span><span class="pill">Gratis</span></div>
+
+  <section class="clay hero">
+    <div class="lens"><i></i></div>
+    <h1>Cyze Camera</h1>
+    <p class="sub">Kamera dengan stabilizer, kunci horizon, AI HD, watermark kaca, dan cinematic.</p>
+    <span class="rel">Rilis Jumat, 6 Desember 2030 · 00.00 WIB</span>
+    <div class="cd" id="cd">
+      <div><b id="d">00</b><small>Hari</small></div><div><b id="h">00</b><small>Jam</small></div>
+      <div><b id="m">00</b><small>Menit</small></div><div><b id="s">00</b><small>Detik</small></div>
+    </div>
+    <p class="msg" id="msg">Versi web sudah bisa dicoba sekarang.</p>
+    <div class="btns">
+      <a class="btn" href="https://updatecyzebysadz.vercel.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>Coba Versi Web</a>
+      <a class="btn alt off" id="apk" href="Cyze-Camera.apk" download aria-disabled="true"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span id="apkt">APK segera rilis</span></a>
+    </div>
+  </section>
+
+  <section class="clay">
+    <h2><span class="ic">i</span>Info rilis</h2>
+    <div class="info">
+      <div><span>Versi</span>1.0</div>
+      <div><span>Platform</span>Android 7+ · Web</div>
+      <div><span>Rilis APK</span>Jumat, 6 Des 2030</div>
+      <div><span>Harga</span>Gratis</div>
+    </div>
+  </section>
+
+  <section class="clay sim">
+    <h2>✨ Simulasi fitur</h2>
+    <p>Awalnya gambar goyang, miring, gelap, dan kurang tajam. Nyalakan fitur untuk melihat bedanya.</p>
+    <div class="phone"><div class="vf" id="vf">
+      <div class="shk"><div class="scene"><div class="sky"></div><div class="sun"></div><div class="hill h1"></div><div class="hill h2"></div><div class="tree t1"></div><div class="tree t2"></div><div class="subj"><i class="hd"></i><i class="bd"></i></div></div></div>
+      <div class="cine"></div>
+      <div class="tags" id="tags"></div>
+      <div class="wmk">Cyze Camera<small>Shot on HP Kamu · 6 Des 2030</small></div>
+      <b class="shut"></b>
+    </div></div>
+    <div class="tg" id="tg">
+      <button data-k="stab" data-n="Stabil" aria-pressed="false">Stabilizer</button>
+      <button data-k="hor" data-n="Horizon" aria-pressed="false">Horizon</button>
+      <button data-k="ai" data-n="HD 60fps" aria-pressed="false">AI HD</button>
+      <button data-k="nt" data-n="Malam" aria-pressed="false">Malam</button>
+      <button data-k="cin" data-n="Cinematic" aria-pressed="false">Cinematic</button>
+      <button data-k="wm" data-n="Watermark" aria-pressed="false">Watermark</button>
+    </div>
+  </section>
+
+  <section class="clay">
+    <h2>Fitur</h2>
+    <div class="feat">
+      <div><b>Stabilizer</b>Video tenang, tanpa gimbal</div><div><b>Kunci Horizon</b>Horizon tetap lurus</div>
+      <div><b>AI HD Smooth</b>1080p sampai 60fps</div><div><b>Cinematic</b>Satu objek tajam, sekitar buram</div>
+      <div><b>Watermark kaca</b>Nama HP dan tanggal</div><div><b>Zoom 0,5×</b>Tampilan lebih lebar</div>
+    </div>
+  </section>
+
+  <section class="clay">
+    <h2>Cara coba</h2>
+    <ol><li><span>Tekan <b>Coba Versi Web</b>.</span></li><li><span>Izinkan <b>kamera</b> dan <b>mikrofon</b>.</span></li><li><span>Tambahkan ke layar utama dari menu browser.</span></li></ol>
+  </section>
+
+  <section class="clay">
+    <h2>Tanya jawab</h2>
+    <details><summary>Kapan APK bisa diunduh?</summary><p>Mulai Jumat, 6 Desember 2030. Tombolnya aktif otomatis saat hitung mundur selesai.</p></details>
+    <details><summary>Perlu install?</summary><p>Tidak untuk versi web. Cukup buka lewat browser.</p></details>
+    <details><summary>Fotonya masuk ke mana?</summary><p>Di versi web masuk ke Unduhan. Di APK akan langsung masuk ke Galeri.</p></details>
+  </section>
+
+  <footer>Dibuat oleh Sadz · Cyze Camera</footer>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},T=new Date("2030-12-06T00:00:00+07:00").getTime(),last="";
+function p(n){return n<10?"0"+n:""+n}
+function tick(){
+  var l=T-Date.now();
+  if(l<=0){["d","h","m","s"].forEach(function(i){$(i).textContent="00"});$("msg").textContent="Sudah rilis! APK siap diunduh 🎉";var a=$("apk");a.classList.remove("off");a.removeAttribute("aria-disabled");$("apkt").textContent="Download APK";return}
+  var s=Math.floor(l/1e3),v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};
+  for(var k in v){var e=$(k),t=p(v[k]);if(e.textContent!==t){e.textContent=t;if(k==="s"){e.classList.remove("tk");void e.offsetWidth;e.classList.add("tk")}}}
+}
+tick();setInterval(tick,1000);
+$("apk").addEventListener("click",function(e){if(this.classList.contains("off")){e.preventDefault();$("msg").textContent="APK baru bisa diunduh saat hitung mundur selesai."}});
+var vf=$("vf"),tg=$("tags"),on={};
+$("tg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var k=b.dataset.k;on[k]=!on[k];b.setAttribute("aria-pressed",on[k]);vf.classList.toggle(k,on[k]);
+  tg.innerHTML="";[].forEach.call($("tg").children,function(x){if(on[x.dataset.k]){var s=document.createElement("span");s.textContent=x.dataset.n;tg.appendChild(s)}})});
+if(!window.IntersectionObserver)return;
+var q=function(s){return[].slice.call(document.querySelectorAll(s))},all=[];
+document.documentElement.classList.add("js");
+function g(els,start,step){els.forEach(function(e,i){e.style.setProperty("--d",(start+i*step).toFixed(2)+"s");all.push(e)})}
+g(q(".pill"),0,.1);g(q(".lens,h1,.sub,.rel,.cd div,.msg,.btn"),.2,.11);
+q("main>section:not(.hero)").forEach(function(s){g([s],0,0);g(q("#"+(s.id||"x")),0,0)});
+g(q(".info div,.feat div,.tg button,ol li,details"),.15,.08);
+g(q("footer"),0,0);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;io.unobserve(el);el.classList.add("in");var d=parseFloat(el.style.getPropertyValue("--d"))||0;setTimeout(function(){el.classList.remove("rv","in")},(d+1)*1000)})},{threshold:.1});
+all.forEach(function(e){e.classList.add("rv");io.observe(e)});
+})();
+</script>
+</body>
+</html>
